@@ -28,6 +28,7 @@ cluepuff-lingotion/
 ├── README.md
 ├── index.html                          # analysis page (start here)
 ├── .gitignore                          # ignores _fullres/ and .DS_Store
+├── .nojekyll                           # tells GitHub Pages to serve folders starting with _ (output/_player_audio)
 ├── cluepuff_adventures_invite_v1.mp4   # reference video (cloned Cluepuff voice), web version, 720×1280, 24 fps, 37.5 s
 ├── cluepuff_casting_round_2/           # raw audition audio as received
 │   ├── Brianna kelley Cluepuff timesync.mp3
