@@ -32,8 +32,12 @@ button{font:inherit;color:inherit;background:none;border:1px solid transparent;b
 .bar b{position:absolute;top:-3px;bottom:-3px;background:rgba(63,193,176,.35);border-radius:3px}
 .hint{color:var(--dim);font-size:12px}
 kbd{font:11px ui-monospace,Menlo,monospace;background:#2c2440;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px}
+.topbar{display:flex;justify-content:flex-end;padding:14px 20px 0}
+.bigbtn{display:inline-flex;align-items:center;gap:10px;font:600 16px/1.2 inherit;font-family:inherit;color:#1b1208;background:var(--accent);border:0;border-radius:10px;padding:13px 20px;text-decoration:none;box-shadow:0 4px 14px rgba(255,154,60,.25)}
+.bigbtn:hover{filter:brightness(1.08)}
 </style></head><body>
 <div class="banner">Casting tests only — these recordings are for exploration and are not for use in the project.</div>
+<div class="topbar"><a class="bigbtn" href="../index.html">See voice spectrum comparison <span aria-hidden="true">→</span></a></div>
 <main>
  <div class="stage"><video id="v" src="../cluepuff_adventures_invite_v1.mp4" muted playsinline preload="auto"></video>
   <div class="now" id="now"></div></div>
