@@ -13,7 +13,7 @@ Comparison of round-2 voice auditions for **Cluepuff** (Cluepuff's Adventures, A
 | `index.html` | Analysis page: the pick, the measurements table, why not the others, direction notes for Brianna, caveats. The original video is embedded for reference. |
 | `output/voice_switcher.html` | Plays the reference video on loop and switches between every actor's voice at the same moment. You can also loop a single line and cycle through the voices. |
 
-Open both locally in a browser (double-click). They use relative paths, so keep the folder structure intact.
+Both work from GitHub Pages or opened locally (double-click). They use relative, case-sensitive paths, so keep the folder structure and file names intact.
 
 ### Voice switcher keys
 - `Space` play/pause
@@ -27,7 +27,8 @@ Open both locally in a browser (double-click). They use relative paths, so keep 
 cluepuff-lingotion/
 ├── README.md
 ├── index.html                          # analysis page (start here)
-├── cluepuff_adventures_invite_v1.mp4   # reference video (cloned Cluepuff voice), 1080×1920, 24 fps, 37.5 s
+├── .gitignore                          # ignores _fullres/ and .DS_Store
+├── cluepuff_adventures_invite_v1.mp4   # reference video (cloned Cluepuff voice), web version, 720×1280, 24 fps, 37.5 s
 ├── cluepuff_casting_round_2/           # raw audition audio as received
 │   ├── Brianna kelley Cluepuff timesync.mp3
 │   ├── Denel/
@@ -39,6 +40,8 @@ cluepuff-lingotion/
     ├── voice_switcher.html             # A/B player
     ├── _player_audio/                  # full mixes used by the player (00 Original, 01 Music + SFX only, 02–13 actor takes)
     └── Cluepuff_Casting_round_2/       # one synced MP4 per take, same layout as the raw audio
+
+_fullres/                               # local only, git-ignored: 1080×1920 originals (~65 MB each)
 ```
 
 Jamie-Lyn's file holds two complete reads, so it's split into `take 1` and `take 2` in `output/`.
@@ -48,7 +51,8 @@ Jamie-Lyn's file holds two complete reads, so it's split into `take 1` and `take
 1. **Voice removal.** The reference soundtrack was split into a voice track and a music/SFX track with an AI source-separation model (Demucs `htdemucs`). Only Cluepuff's lines were removed. The director lines ("Cluepuff's Adventures", "Take one!", "Want to go again?") and the slide-whistle SFX stay in. Separation left the original "Sure thing" in the music track, so that spot was covered with the background ambience recorded just before it.
 2. **Line alignment.** Every line was located in the reference and in each take with Whisper word timestamps, refined against the audio energy. Each actor line starts where Cluepuff's line starts in the video.
 3. **Fitting.** If a line ran past the next one, its pauses were shortened first. Then the speech was sped up by at most 15%, with pitch preserved. A few lines still land up to about 0.5 s late: Jamie-Lyn's "Coming soon" (take 1) and the line after "Hello" in her take 2. Sasha 2-2's long pauses were tightened.
-4. **Mix.** Actor voices were matched to the original voice's loudness and limited, then muxed with the picture stream copied untouched (same 900 frames, 37.5 s).
+4. **Mix.** Actor voices were matched to the original voice's loudness and limited.
+5. **Web encode.** The picture was encoded once for streaming (H.264 High, 720×1280, CRF 23, ≤2.5 Mb/s, SSIM 0.98 against the full-res frame) and every take shares that same video stream with its own audio (AAC). All MP4s are fast-start, so they begin playing before they finish downloading. Same 900 frames, 37.5 s as the original.
 
 ## How the voices were compared
 
@@ -91,5 +95,6 @@ Tools: Praat (via parselmouth) for pitch and formants, librosa for spectra, Whis
 Full notes with measurements are in `index.html`.
 
 ## Notes
-- The videos total about 815 MB, and nothing here is committed yet. If you push this repo, consider Git LFS for `*.mp4`, `*.mp3` and `*.m4a`, or keep the media out of git.
+- **Sizes:** each video is about 5 MB and everything that gets pushed totals about 93 MB, well under GitHub's 100 MB per-file limit and GitHub Pages' 1 GB site limit. No Git LFS needed (GitHub Pages doesn't serve LFS files anyway).
+- **Full-resolution copies** (the 1080×1920 originals, ~65 MB each) are in `_fullres/`, which `.gitignore` keeps out of the repo. Keep them locally if you need masters.
 - All audition audio belongs to the respective actors and was used only for this internal comparison.
